@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from app.incident_service import process_monitor_check
 from app.database import engine, Base, SessionLocal
 from app import models
+from fastapi.middleware.cors import CORSMiddleware
 from app.models import Monitor, HealthCheck
 from app.schemas import (
     MonitorCreate,
@@ -29,6 +30,13 @@ app = FastAPI(
     title = "PulseCheck",
     description = "API Monitoring and Incident Management Platform",
     version = "1.0.0" 
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 @app.get("/")
