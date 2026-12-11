@@ -4,11 +4,12 @@ from app.incident_service import process_monitor_check
 from app.database import engine, Base, SessionLocal
 from app import models
 from fastapi.middleware.cors import CORSMiddleware
-from app.models import Monitor, HealthCheck
+from app.models import Monitor, HealthCheck, Incident
 from app.schemas import (
     MonitorCreate,
     MonitorResponse,
-    HealthCheckResponse
+    HealthCheckResponse,
+    IncidentResponse
 )
 from app.monitoring import check_website
 
@@ -226,3 +227,30 @@ def test_background(background_tasks: BackgroundTasks):
     return {
         "message": "Response sent! Background task is running."
     }
+
+
+@app.get("/incidents")
+def get_incidents(db: Session = Depends(get_db)):
+
+    incidents = db.query(Incident).order_by(
+        Incident.started_at.desc()
+    ).all()
+
+    result = []
+
+    for incident in incidents:
+        monitor = db.query(Monitor).filter(
+            Monitor.id == incident.monitor_id
+        ).first()
+
+        result.append({
+            "id": incident.id,
+            "monitor_id": incident.monitor_id,
+            "monitor_name": monitor.name,
+            "monitor_url": monitor.url,
+            "started_at": incident.started_at,
+            "resolved_at": incident.resolved_at,
+            "is_resolved": incident.is_resolved
+        })
+
+    return result

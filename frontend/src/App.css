@@ -315,3 +315,161 @@ header p {
     flex-direction: column;
   }
 }
+
+.monitor-status-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.health-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-healthy {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.status-down {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.status-unknown {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.health-details {
+  margin-top: 10px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.data-note {
+  margin-top: 16px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .monitor-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .monitor-status-group {
+    align-items: flex-start;
+  }
+}
+/* Incident History */
+.incident-section {
+  margin-top: 25px;
+}
+
+.incident-section .section-header {
+  margin-bottom: 20px;
+}
+
+.incident-item {
+  padding: 24px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.incident-item:last-child {
+  border-bottom: none;
+}
+
+.incident-item:hover {
+  background: #f8fafc;
+}
+
+.incident-item .health-status {
+  min-width: 85px;
+  text-align: center;
+  padding: 9px 14px;
+}
+
+.incident-item .health-details {
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+@media (max-width: 650px) {
+  .incident-item {
+    align-items: flex-start;
+  }
+}
+/* Add Monitor Form */
+
+.add-monitor-section {
+  margin-bottom: 25px;
+}
+
+.monitor-form {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.monitor-form input {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.monitor-form input:focus {
+  border-color: #6366f1;
+}
+
+.monitor-form button {
+  padding: 12px 22px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.monitor-form button:hover {
+  background: #4338ca;
+}
+
+.monitor-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.check-button {
+  padding: 9px 15px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.check-button:hover {
+  background: #4338ca;
+}
+
+.check-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
